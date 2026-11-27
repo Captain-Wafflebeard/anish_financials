@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds a standalone, signed Android APK (no Expo Go, no server needed).
 #
-# Requirements: JDK 17+, Android SDK (platform 37, build-tools 37.0.0, NDK 27.1.12297006)
+# Requirements: JDK 17 (JAVA_HOME), Android SDK (platform 37, build-tools 37.0.0, NDK 27.1.12297006)
 #               with ANDROID_HOME set, Node 20+.
 # Signing:      put your keystore + signing.properties in app/keystore/ (git-ignored):
 #                 KEYSTORE_FILE=anish-financials-release.jks
@@ -24,7 +24,10 @@ npm install --no-audit --no-fund
 EXPO_OFFLINE=1 CI=1 npx expo prebuild --platform android --no-install
 
 cd android
+# Gradle needs JDK 17 (set JAVA_HOME to it). Extra retries help when Maven Central rate-limits.
 ./gradlew assembleRelease \
+  -Dorg.gradle.internal.repository.max.retries=12 \
+  -Dorg.gradle.internal.repository.initial.backoff=4000 \
   -PreactNativeArchitectures=arm64-v8a,armeabi-v7a \
   -Pandroid.injected.signing.store.file="$APP_DIR/keystore/$KEYSTORE_FILE" \
   -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
