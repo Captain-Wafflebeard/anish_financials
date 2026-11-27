@@ -57,7 +57,25 @@ This is a normal standalone Android app. It needs no server, no internet and no 
 All data lives in an SQLite database on that phone, so each phone keeps its own data until
 Google Sheets sync is added.
 
-### Rebuilding the APK after changes
+### Building the APK on GitHub (recommended)
+
+The workflow `.github/workflows/build-apk.yml` builds the signed APK on GitHub. It runs
+when you press **Actions → Build Android APK → Run workflow**, and on every push to `main`
+that changes `app/`. You download the APK from the run's **Artifacts** section.
+
+One-time setup: under **Settings → Secrets and variables → Actions → New repository secret**, add:
+
+| Secret | Value |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | the `.jks` file encoded as base64 (one line) |
+| `ANDROID_KEYSTORE_PASSWORD` | `KEYSTORE_PASSWORD` from `signing.properties` |
+| `ANDROID_KEY_ALIAS` | `anishfin` |
+| `ANDROID_KEY_PASSWORD` | `KEY_PASSWORD` from `signing.properties` |
+
+To make the base64 value: `base64 -w0 anish-financials-release.jks` on Linux or macOS, or
+`[Convert]::ToBase64String([IO.File]::ReadAllBytes("anish-financials-release.jks"))` in PowerShell.
+
+### Rebuilding the APK on your own computer
 
 ```bash
 cd app

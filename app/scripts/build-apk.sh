@@ -19,7 +19,7 @@ PROPS="$APP_DIR/keystore/signing.properties"
 # shellcheck disable=SC1090
 source "$PROPS"
 
-npm install --no-audit --no-fund
+if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
 # regenerate the native android/ project from app.json (it is not committed)
 EXPO_OFFLINE=1 CI=1 npx expo prebuild --platform android --no-install
 
