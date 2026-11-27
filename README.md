@@ -47,7 +47,28 @@ The demo logins are seeded on first launch. Change the PINs under *Users & Roles
 | ramesh | 1111 | Delivery (named after a Delivery Person in Master Lists) |
 | accountant | 1111 | Accountant |
 
-## Run it
+## Install on a phone (APK)
+
+1. Copy `release/AnishFinancials-v1.0.0.apk` to the Android phone (WhatsApp, Google Drive, USB…).
+2. Tap it and allow **Install unknown apps** for the app you opened it from.
+3. Open **Anish Financials** and log in.
+
+This is a normal standalone Android app. It needs no server, no internet and no Expo Go.
+All data lives in an SQLite database on that phone, so each phone keeps its own data until
+Google Sheets sync is added.
+
+### Rebuilding the APK after changes
+
+```bash
+cd app
+./scripts/build-apk.sh
+```
+
+This needs a JDK, the Android SDK (`ANDROID_HOME`) and the signing key in `app/keystore/`.
+The key is **not in git**. Keep the `.jks` file and its passwords safe: Android only installs
+an update over the existing app if it is signed with the same key.
+
+### Developing (optional)
 
 ```bash
 cd app
@@ -55,7 +76,7 @@ npm install
 npx expo start
 ```
 
-Scan the QR code with **Expo Go** (Android/iOS), or press `w` for the browser.
+Press `w` to open it in a browser.
 
 ## Project layout
 
@@ -68,6 +89,8 @@ app/src/
   sync/googleSheets.ts  Google Sheets sync (stub + plan)
   sync/exportCsv.ts     CSV export in exact sheet column order
   app/                  screens (expo-router)
+app/scripts/build-apk.sh  builds the signed release APK
+release/                  built APKs
 ```
 
 ## Next phase: Google Sheets as the backend
